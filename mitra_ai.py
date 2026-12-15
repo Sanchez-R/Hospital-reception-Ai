@@ -620,11 +620,10 @@ def main():
     port = int(a[a.index("--port") + 1]) if "--port" in a else int(os.environ.get("PORT", 8000))
     init_db(); load_kb()
     if "--selftest" in a: return selftest()
-        srv = ThreadingHTTPServer(("0.0.0.0", port), Handler)
+    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     url = "http://127.0.0.1:%d" % port
     print("\n  Mitra AI is running at %s   (press Ctrl+C to stop)\n" % url)
-    if "--no-browser" not in a and not os.environ.get("RENDER"):
-    threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+    if "--no-browser" not in a: threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try: srv.serve_forever()
     except KeyboardInterrupt: print("\n  Mitra AI stopped. Goodbye!")
     finally: srv.server_close()
